@@ -18,7 +18,7 @@ export default function ProjectCard({ item, onOpen, certificate = false }: Proje
           alt=""
           fill
           sizes="(max-width: 768px) 90vw, 33vw"
-          className="object-cover"
+          className={item.thumbnailFit === "contain" ? "bg-chip object-contain" : "object-cover"}
         />
       </div>
       <div className="text-foreground px-4 pt-3 pb-4">

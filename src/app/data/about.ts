@@ -41,30 +41,26 @@ export const EXPERIENCE_DATA: AboutItem[] = [
     institution: "PT Bakrie Autoparts",
     date: "Sep 2026 - Present",
     highlights: [
-      "Build frontend features for ERIS, an internal multi-application enterprise platform, using Angular, Ionic, and TypeScript.",
-      "Implement authentication, routing, session guards, and role-based access control in the UI.",
-      "Integrate REST APIs for auth, users, and roles, and test CRUD endpoints with Postman alongside a mentor and a teammate.",
+      "Build sign-in flows and role-based navigation for ERIS, the company's internal platform, using Angular, Ionic, and TypeScript.",
+      "Connect user and role management screens to REST APIs and verify requests in Postman with a mentor and a teammate.",
     ],
   },
   {
-    title: "Freelance Software Engineer",
-    institution: "Self-Employed",
+    title: "Software Engineer",
+    institution: "Independent client work",
     date: "Jul 2023 - Aug 2026",
-    totalDuration: "3 years",
     highlights: [
-      "Developed, debugged, maintained, and optimized client websites using HTML, CSS, and JavaScript.",
-      "Delivered a village government CMS for resident profiles, demographic data, and local news publishing through an admin panel.",
-      "Managed client requirements from the initial briefing through final delivery.",
+      "Built a CMS that village staff could use to manage resident profiles, update demographic data, and publish local news.",
+      "Worked directly with clients from the first brief through delivery and maintained their websites using HTML, CSS, and JavaScript.",
     ],
   },
   {
-    title: "Frontend Developer Student",
+    title: "Certified Independent Study in Web Development",
     institution: "Kampus Merdeka / Dicoding Indonesia — Remote",
     date: "Aug - Dec 2023",
-    totalDuration: "918-hour intensive program",
+    totalDuration: "918 hours",
     highlights: [
-      "Completed a certified independent study program covering frontend and backend web development.",
-      "Built responsive web applications and REST APIs with Node.js, with code managed on GitHub.",
+      "Built responsive web applications and wrote REST APIs in Node.js as part of the frontend and backend curriculum.",
     ],
   },
 ];
@@ -96,5 +92,20 @@ export const HONOR_AWARDS_DATA: AboutItem[] = [
     monthYear: "2024",
     description:
       'Co-authored and presented "Comparison of Accuracy of Household Electricity Consumption Prediction Using Single Exponential Smoothing and Single Moving Average Methods" at SENASTIKA 2024.',
+  },
+];
+
+export const eventPhotos = [
+  {
+    src: "/images/events/campus-talkshow.webp",
+    height: 667,
+    alt: "Ardi speaking into a microphone at the lectern.",
+    caption: "Campus talkshow on balancing studies and student organizations",
+  },
+  {
+    src: "/images/events/pijak-launch.webp",
+    height: 563,
+    alt: "Ardi standing beside the Dicoding and IBM SkillsBuild event banner.",
+    caption: "Pijak 2027 launch",
   },
 ];

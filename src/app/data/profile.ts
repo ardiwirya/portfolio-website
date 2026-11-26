@@ -8,7 +8,7 @@ export const profile = {
   headline:
     "Frontend Developer at PT Bakrie Autoparts. Building enterprise interfaces with Angular, Ionic, and TypeScript, and web projects with React and Next.js.",
   about:
-    "I build frontend features for ERIS, an internal enterprise platform at PT Bakrie Autoparts. My work covers authentication, routing, session guards, role-based interfaces, and REST API integration. Previously, I delivered client websites and a village government CMS as a freelance software engineer. I also build full-stack projects with React, Next.js, Node.js, and SQL databases.",
+    "I build web interfaces for people who manage records and publish information. My work has ranged from a content management system for village staff to ERIS, the internal platform at PT Bakrie Autoparts.",
   education: {
     institution: "Malikussaleh University",
     degree: "Bachelor of Informatics Engineering",

@@ -15,6 +15,7 @@ for (const width of [360, 390, 768, 1440]) {
       "Ardi Wirya",
     );
     await expect(page.locator("#cv")).toContainText("PT Bakrie Autoparts");
+    await expect(page.getByText("Years of Software Engineering Experience")).toBeVisible();
     const heroPhoto = page.locator("#cv img");
     await expect(heroPhoto).toHaveAttribute("src", /ardi-hero\.webp/);
     await expect
@@ -32,6 +33,10 @@ for (const width of [360, 390, 768, 1440]) {
     await expect(page.getByText(/Clustering Analysis.*Isolation Forest/)).toBeVisible();
     await page.locator("#about summary").click();
     await expect(page.locator("#projects button")).toHaveCount(8);
+    const portfolioCard = page.locator("#projects article").filter({
+      has: page.getByRole("heading", { name: "Portfolio Website", exact: true }),
+    });
+    await expect(portfolioCard.locator("img")).toHaveCSS("object-fit", "contain");
     await expect(page.locator("#certificate-list button")).toHaveCount(9);
     for (const theme of ["dark", "light"]) {
       if (theme === "light")
@@ -77,6 +82,13 @@ test("mobile menu, About tabs, and keyboard navigation", async ({ page }) => {
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("tab", { name: "Organizations" })).toBeFocused();
   await expect(page.getByRole("tabpanel")).toContainText("UniSZA");
+  const gallery = page.getByRole("tabpanel").locator("figure");
+  await expect(gallery).toHaveCount(2);
+  for (const figure of await gallery.all()) {
+    const photo = figure.getByRole("img");
+    await photo.scrollIntoViewIfNeeded();
+    await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  }
   await page.keyboard.press("End");
   await expect(page.getByRole("tabpanel")).toContainText("SENASTIKA");
 });
@@ -114,6 +126,13 @@ test("project modal retains features, both clinic repos, focus management and Es
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(card).toBeFocused();
+  const portfolio = page.getByRole("button", { name: "Portfolio Website", exact: true });
+  await portfolio.click();
+  const preview = page.getByRole("dialog").getByRole("img", { name: "Portfolio Website" });
+  await expect(preview).toHaveAttribute("src", /portfolio-home\.webp/);
+  await expect.poll(() => preview.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await page.keyboard.press("Escape");
+  await expect(portfolio).toBeFocused();
   await page
     .getByRole("button", { name: "Resumake AI — Resume Builder" })
     .click();

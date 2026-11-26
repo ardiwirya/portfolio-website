@@ -5,6 +5,7 @@ export interface PortfolioItem {
   image: string;
   imageWidth: number;
   imageHeight: number;
+  thumbnailFit?: "cover" | "contain";
   previewUrl?: string;
   gitUrl?: string;
   repoLinks?: { label: string; url: string }[];

@@ -34,7 +34,7 @@ export default function AchievementsSection() {
   const achievements = [
     { metric: "Certificates & Achievements", value: certificates.length },
     { metric: "Projects", value: projects.length },
-    { metric: "Years Freelancing", value: 3 },
+    { metric: "Years of Software Engineering Experience", value: 3 },
   ];
   return (
     <div className="py-8 px-4 xl:gap-16 sm:py-16 xl:px-16">

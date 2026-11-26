@@ -1,10 +1,12 @@
 "use client";
+import Image from "next/image";
 import { useState } from "react";
 import {
   SKILLS_DATA,
   EXPERIENCE_DATA,
   ORGANIZATIONS_DATA,
   HONOR_AWARDS_DATA,
+  eventPhotos,
 } from "../data/about";
 import { profile } from "../data/profile";
 
@@ -104,6 +106,23 @@ export default function AboutSection() {
               </div>
             </div>
           ))}
+          {active === "organizations" && (
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              {eventPhotos.map((photo) => (
+                <figure key={photo.src}>
+                  <Image
+                    src={photo.src}
+                    width={1000}
+                    height={photo.height}
+                    sizes="(min-width: 896px) 408px, (min-width: 640px) 45vw, 90vw"
+                    className="aspect-[8/5] h-auto w-full rounded-lg object-cover object-left"
+                    alt={photo.alt}
+                  />
+                  <figcaption className="mt-2 text-sm text-muted">{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>
