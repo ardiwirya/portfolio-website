@@ -27,6 +27,23 @@ for (const width of [360, 390, 768, 1440]) {
       .toBe(true);
     await expect(page.getByRole("tab", { name: "Experience", exact: true }))
       .toHaveAttribute("aria-selected", "true");
+    const photoCard = page.getByRole("complementary", { name: "Event photos" });
+    const photos = photoCard.getByRole("img");
+    await expect(photos).toHaveCount(2);
+    for (const photo of await photos.all()) {
+      await photo.scrollIntoViewIfNeeded();
+      await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    }
+    const card = await photoCard.boundingBox();
+    const panel = await page.getByRole("tabpanel", { name: "Experience" }).boundingBox();
+    if (!card || !panel) throw new Error("The Experience panel and photo card must both be visible");
+    if (width >= 1024) {
+      expect(card.x + card.width).toBeLessThanOrEqual(panel.x);
+      expect(card.y + card.height).toBeGreaterThan(panel.y);
+      expect(card.y).toBeLessThan(panel.y + panel.height);
+    } else {
+      expect(card.y).toBeGreaterThanOrEqual(panel.y + panel.height);
+    }
     await expect(page.locator("#about")).toContainText("Malikussaleh University");
     await expect(page.locator("#about")).toContainText("3.75");
     await page.locator("#about summary").click();
@@ -82,13 +99,7 @@ test("mobile menu, About tabs, and keyboard navigation", async ({ page }) => {
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("tab", { name: "Organizations" })).toBeFocused();
   await expect(page.getByRole("tabpanel")).toContainText("UniSZA");
-  const gallery = page.getByRole("tabpanel").locator("figure");
-  await expect(gallery).toHaveCount(2);
-  for (const figure of await gallery.all()) {
-    const photo = figure.getByRole("img");
-    await photo.scrollIntoViewIfNeeded();
-    await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
-  }
+  await expect(page.getByRole("complementary", { name: "Event photos" })).toBeVisible();
   await page.keyboard.press("End");
   await expect(page.getByRole("tabpanel")).toContainText("SENASTIKA");
 });
