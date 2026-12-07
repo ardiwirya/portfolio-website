@@ -142,7 +142,7 @@ export const projects: Project[] = [
     title: "Portfolio Website",
     description:
       "A personal site where visitors can explore my engineering work, download my CV, and contact me about a role or project.",
-    image: "/images/projects/portfolio-home.webp",
+    image: "/images/projects/portfolio-formal.webp",
     thumbnailFit: "contain",
     stacks: ["Next.js", "TypeScript", "Tailwind CSS"],
     keyFeatures: [

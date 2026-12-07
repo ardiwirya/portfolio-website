@@ -34,7 +34,7 @@ On PowerShell, use `Copy-Item .env.example .env.local` for the environment-file 
 - `src/app/data/projects.ts` contains eight projects, led by NusaMart, CollabSpace, and Clinic Information System.
 - `src/app/data/certificates.ts` contains fifteen certificate and achievement entries, with the five CV certifications first.
 - `src/app/data/types.ts` defines the shared content contracts used by cards and dialogs.
-- `public/images/ardi-hero.webp` is the optimized personal photo. Hero cropping is controlled by the image scale and transform origin in `HeroSection.tsx`.
+- `public/images/ardi-formal.webp` is a square portrait. The circular frame in `HeroSection.tsx` displays it without extra zoom.
 - `public/CV_Ardi_Wirya_Indarto.pdf` serves the downloadable CV.
 
 Experience is the initial About tab. The content reflects the supplied CV, including the September 2026 apprenticeship at PT Bakrie Autoparts, July 2023–August 2026 freelance work, the 918-hour independent study program, and the university degree with GPA 3.75. Project and certificate counts derive from their data arrays.

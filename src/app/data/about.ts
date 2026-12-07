@@ -41,8 +41,11 @@ export const EXPERIENCE_DATA: AboutItem[] = [
     institution: "PT Bakrie Autoparts",
     date: "Sep 2026 - Present",
     highlights: [
-      "Build sign-in flows and role-based navigation for ERIS, the company's internal platform, using Angular, Ionic, and TypeScript.",
-      "Connect user and role management screens to REST APIs and verify requests in Postman with a mentor and a teammate.",
+      "Develop frontend features for ERIS, a centralized enterprise platform that brings together multiple departmental applications, modules, and submodules using Angular, Ionic, and TypeScript.",
+      "Implement role-based navigation, authentication flows, and route guards across applications and nested modules.",
+      "Integrate REST APIs for user administration, role and permission management, and employee records.",
+      "Build and refine HR interfaces, including organizational charts, employee profiles, and recruitment assessments.",
+      "Improve frontend maintainability through reusable components, shared styles, and responsive interfaces.",
     ],
   },
   {

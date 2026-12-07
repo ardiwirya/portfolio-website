@@ -54,9 +54,9 @@ export default function HeroSection() {
         >
           <div className="rounded-full bg-surface aspect-square relative overflow-hidden border border-outline">
             <Image
-              src="/images/ardi-hero.webp"
+              src="/images/ardi-formal.webp"
               alt="Ardi Wirya Indarto"
-              className="object-cover scale-[1.6] origin-[50%_30%]"
+              className="object-cover"
               fill
               sizes="(min-width: 1024px) 400px, (min-width: 768px) 40vw, 320px"
               preload

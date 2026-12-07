@@ -17,7 +17,7 @@ for (const width of [360, 390, 768, 1440]) {
     await expect(page.locator("#cv")).toContainText("PT Bakrie Autoparts");
     await expect(page.getByText("Years of Software Engineering Experience")).toBeVisible();
     const heroPhoto = page.locator("#cv img");
-    await expect(heroPhoto).toHaveAttribute("src", /ardi-hero\.webp/);
+    await expect(heroPhoto).toHaveAttribute("src", /ardi-formal\.webp/);
     await expect
       .poll(() =>
         heroPhoto.evaluate(
@@ -35,7 +35,11 @@ for (const width of [360, 390, 768, 1440]) {
       await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     }
     const card = await photoCard.boundingBox();
-    const panel = await page.getByRole("tabpanel", { name: "Experience" }).boundingBox();
+    const experience = page.getByRole("tabpanel", { name: "Experience" });
+    await expect(experience).toContainText("ERIS");
+    await expect(experience).toContainText("modules, and submodules");
+    await expect(experience).toContainText("recruitment assessments");
+    const panel = await experience.boundingBox();
     if (!card || !panel) throw new Error("The Experience panel and photo card must both be visible");
     if (width >= 1024) {
       expect(card.x + card.width).toBeLessThanOrEqual(panel.x);
@@ -140,7 +144,7 @@ test("project modal retains features, both clinic repos, focus management and Es
   const portfolio = page.getByRole("button", { name: "Portfolio Website", exact: true });
   await portfolio.click();
   const preview = page.getByRole("dialog").getByRole("img", { name: "Portfolio Website" });
-  await expect(preview).toHaveAttribute("src", /portfolio-home\.webp/);
+  await expect(preview).toHaveAttribute("src", /portfolio-formal\.webp/);
   await expect.poll(() => preview.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await page.keyboard.press("Escape");
   await expect(portfolio).toBeFocused();
